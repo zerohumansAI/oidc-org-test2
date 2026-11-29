@@ -13,9 +13,12 @@ jobs:
           cat > junit.xml <<'XML'
           <?xml version="1.0" encoding="UTF-8"?>
           <testsuites>
-            <testsuite name="huntsuite" tests="1" failures="1">
+            <testsuite name="huntsuite" tests="2" failures="2">
               <testcase classname="com.example.Hunt" name="&lt;img src=x onerror=alert(document.domain)&gt;">
                 <failure message="hunt failure">stack</failure>
+              </testcase>
+              <testcase classname="com.example.Sink" name="failsink">
+                <failure message="&lt;img src=x onerror=alert(11)&gt;">&lt;svg/onload=alert(22)&gt;</failure>
               </testcase>
             </testsuite>
           </testsuites>
